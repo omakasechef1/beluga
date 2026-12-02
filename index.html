@@ -573,6 +573,115 @@ html:has(.phone-simulation-view[open]) {overflow:hidden}
 #moon-stage iframe{height:clamp(480px,80vh,900px)}
 
 
+.press-coverage {
+  margin: 1.25rem 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: min(36vh, 220px);
+}
+.press-coverage summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 44px;
+  padding: .55rem 0;
+  color: #d3b3dd;
+  font-size: .9rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.press-coverage summary::-webkit-details-marker { display: none; }
+.press-coverage summary:hover { color: #ffe3f5; }
+.press-coverage summary:focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; }
+.press-disclosure-icon {
+  position: relative;
+  flex: 0 0 .65rem;
+  height: .65rem;
+  margin-right: .1rem;
+}
+.press-disclosure-icon::before,
+.press-disclosure-icon::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.press-disclosure-icon::before { inset: calc(50% - .5px) 0 auto; height: 1px; }
+.press-disclosure-icon::after { inset: 0 auto 0 calc(50% - .5px); width: 1px; }
+.press-coverage details[open] .press-disclosure-icon::after { display: none; }
+.press-coverage ul { list-style: none; margin: 0; padding: 0; }
+.press-coverage li {
+  display: grid;
+  grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
+  gap: .2rem 1rem;
+  align-items: baseline;
+  padding: .65rem 0;
+}
+.press-coverage li + li { border-top: 1px solid var(--line); }
+.press-coverage a {
+  width: fit-content;
+  color: var(--glow);
+  font-size: .86rem;
+}
+.press-coverage a:hover { color: #ffe3f5; }
+.press-coverage p { margin: 0; color: var(--muted); font-size: .82rem; }
+@media (max-width: 700px) {
+  .press-coverage li { grid-template-columns: minmax(0, 1fr); }
+  .press-coverage a { padding: .3rem 0; }
+}
+.taipei-photos { margin: .85rem 0 2rem; }
+.taipei-photos h4 {
+  margin: 0 0 .85rem;
+  color: #eef3f8;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+.taipei-photo-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.taipei-photo-row figure { margin: 0; min-width: 0; }
+.taipei-photo-row :is(.taipei-photo, .gallery-photo-button) {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #080d17;
+}
+.taipei-photo-row :is(.taipei-photo, .gallery-photo-button):hover { border-color: var(--glow-soft); }
+.taipei-photo-row .taipei-photo:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 3px;
+}
+.taipei-photo-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}
+.taipei-photo-row figcaption {
+  padding: 0;
+  margin-top: .55rem;
+  color: var(--ink);
+  font-size: .82rem;
+}
+.taipei-photo-credit {
+  display: block;
+  margin-top: .2rem;
+  color: var(--muted);
+  font-size: .74rem;
+}
+.taipei-photo-source {
+  display: inline-block;
+  margin-top: .4rem;
+  font-size: .76rem;
+}
+@media (max-width: 600px) {
+  .taipei-photo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+}
+
 .gallery-photo-button {
   display:block; width:100%; padding:0; overflow:hidden; cursor:zoom-in;
   border:1px solid transparent; border-radius:8px; background:#080c12;
@@ -849,6 +958,68 @@ html:has(.phone-simulation-view[open]) {overflow:hidden}
   </video>
   <div class="links"><a href="./installation-media/riley-cut-web.mp4">Open film separately</a></div>
 </section>
+<div class="press-coverage" id="press-coverage">
+<details>
+  <summary>Selected press <span class="press-disclosure-icon" aria-hidden="true"></span></summary>
+  <ul>
+    <li>
+      <a href="https://tidezine.com/en/news/taipei-digital-art-festival-2026-gray" target="_blank" rel="noopener">TIDEZINE <span aria-hidden="true">↗</span></a>
+      <p>Festival preview featuring the robotic Belugas · English</p>
+    </li>
+    <li>
+      <a href="https://today.line.me/tw/v3/article/8nMPkeq" target="_blank" rel="noopener">Shopping Design <span aria-hidden="true">↗</span></a>
+      <p>A closer look at the installation in the botanical garden · Chinese</p>
+    </li>
+    <li>
+      <a href="https://culture.gov.taipei/News_Content.aspx?n=621F0409A1ABDD34&amp;s=8F84A0DD7214EF40&amp;sms=72544237BBE4C5F6" target="_blank" rel="noopener">Taipei Department of Cultural Affairs <span aria-hidden="true">↗</span></a>
+      <p>Official festival press release featuring Belugas’ Sphere · Chinese</p>
+    </li>
+  </ul>
+</details>
+</div>
+<section class="taipei-photos" id="taipei-photos" aria-labelledby="taipei-photos-title">
+  <h4 id="taipei-photos-title">More photos from Taipei</h4>
+  <div class="taipei-photo-row gallery-row">
+    <figure>
+      <a class="taipei-photo" href="#taipei-photos" target="_blank" rel="noopener" aria-label="Open full-size photo of the room in blue and red">
+        <img data-taipei-photo="roomBlueRed" width="1080" height="1350" alt="Blue and red light washes over floating Belugas beneath a white sphere.">
+      </a>
+      <figcaption>The room in blue and red <span class="taipei-photo-credit">Taipei Digital Art Festival</span></figcaption>
+    </figure>
+    <figure data-original-post="https://www.threads.com/@lightdiary.c/post/DfKsdF6E0Zd">
+      <a class="taipei-photo" href="#taipei-photos" target="_blank" rel="noopener" aria-label="Open full-size still from beneath the Belugas">
+        <img data-taipei-photo="beneathTheBelugas" width="720" height="1280" alt="A visitor’s view looking up beneath a Beluga with the central light behind it.">
+      </a>
+      <figcaption>From beneath the Belugas <span class="taipei-photo-credit">Opening-night still by Carina</span></figcaption>
+    </figure>
+    <figure>
+      <a class="taipei-photo" href="#taipei-photos" target="_blank" rel="noopener" aria-label="Open full-size festival title image">
+        <img data-taipei-photo="festivalTitle" width="1080" height="1350" alt="The festival title image showing Belugas in flight with Jed Berk and Belugas’ Sphere overlaid.">
+      </a>
+      <figcaption>Festival title image <span class="taipei-photo-credit">Taipei Digital Art Festival</span></figcaption>
+    </figure>
+  </div>
+</section>
+<script>
+(() => {
+  const gallery = document.getElementById('taipei-photos');
+  const load = () => {
+    const bundle = document.createElement('script');
+    bundle.src = './taipei-gallery-photos.js';
+    document.head.append(bundle);
+  };
+  if (!('IntersectionObserver' in window)) {
+    load();
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    load();
+  }, { rootMargin: '600px' });
+  observer.observe(gallery);
+})();
+</script>
 <section class="simulation-intro" id="installation-simulation" aria-labelledby="installation-sim-title">
 <p class="year">Simulation 01 · The installation</p>
 <h4 id="installation-sim-title">Belugas’ Sphere · The room</h4>
@@ -1238,7 +1409,18 @@ document.querySelectorAll('.room-player').forEach(player => {
         dismiss.setAttribute('aria-label', 'Collapse large photo');
         dismiss.append(image);
         dismiss.addEventListener('click', () => closePhoto(true));
-        enlarged.append(dismiss, caption.cloneNode(true));
+        const enlargedCaption = caption.cloneNode(true);
+        const originalPost = figure.dataset.originalPost;
+        if (originalPost) {
+          const source = document.createElement('a');
+          source.className = 'taipei-photo-source';
+          source.href = originalPost;
+          source.target = '_blank';
+          source.rel = 'noopener';
+          source.textContent = 'Original post on Threads ↗';
+          enlargedCaption.append(source);
+        }
+        enlarged.append(dismiss, enlargedCaption);
         panel.replaceChildren(close, enlarged);
         active = { row, panel, button };
         button.setAttribute('aria-expanded', 'true');
