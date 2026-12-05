@@ -836,6 +836,56 @@ html:has(.phone-simulation-view[open]) {overflow:hidden}
   .moon-guide[open] { width:100% }
   .moon-guide summary { margin-left:0 }
 }
+
+#explore-archive + .spine { margin: .6rem 0 2rem; }
+.spine > .stop { padding-bottom: .85rem; }
+.spine > .stop .node { top: 1.2rem; }
+.timeline-disclosure > summary {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) 1rem;
+  align-items: start;
+  column-gap: .8rem;
+  padding: .85rem 1rem;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0d1422;
+  cursor: pointer;
+  scroll-margin-top: 1rem;
+}
+.timeline-disclosure > summary::-webkit-details-marker { display: none; }
+.timeline-disclosure > summary:hover { border-color: rgb(var(--timeline-blue) / .7); }
+.timeline-disclosure > summary:focus-visible, .timeline-close:focus-visible { outline: 2px solid var(--timeline-accent); outline-offset: 3px; }
+.timeline-disclosure[open] > summary { border-color: rgb(var(--timeline-blue) / .7); }
+.timeline-year { color: var(--timeline-accent); font-size: .85rem; }
+.timeline-heading { display: grid; gap: .15rem; }
+.timeline-title { color: #eef3f8; font-size: 1rem; font-weight: 500; line-height: 1.4; }
+.timeline-description { color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.timeline-toggle { justify-self: end; color: #c9c6f9; }
+.timeline-toggle::before { content: "+"; }
+.timeline-disclosure[open] .timeline-toggle::before { content: "−"; }
+.timeline-contents { padding-top: 1.05rem; }
+.timeline-close {
+  display: block;
+  min-height: 44px;
+  margin: 1rem 0 .45rem;
+  padding: .4rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #ddd5ec;
+  background: #111929;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.taipei-photo-row .opening-night-photo img { object-fit: cover; object-position: center; }
+@media (max-width: 600px) {
+  .timeline-disclosure > summary {
+    grid-template-columns: 2.65rem minmax(0, 1fr) .85rem;
+    column-gap: .45rem;
+    padding: .7rem .65rem;
+  }
+}
 </style>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -873,14 +923,21 @@ html:has(.phone-simulation-view[open]) {overflow:hidden}
     </aside>
 
 
-    <nav class="journey-index" aria-label="Explore the work"><a href="#belugas-sphere">01 · The installation</a><a href="#moon-to-sun">02 · Moon to Sun</a><a href="#nested-intelligence">Beyond · Nested intelligence</a></nav>
-    <p class="doors-label" id="explore-archive">Explore the archive</p>
+    <p class="doors-label" id="explore-archive">Project timeline</p>
     <ol class="spine" aria-label="Three-stop timeline">
 
       <li class="stop" id="blubber-bots">
         <span class="node" aria-hidden="true"></span>
-        <p class="year">2007</p>
-        <h3>Blubber Bots</h3>
+        <details class="timeline-disclosure">
+          <summary>
+            <span class="timeline-year">2007</span>
+            <span class="timeline-heading">
+              <span class="timeline-title">Blubber Bots</span>
+              <span class="timeline-description">The first light-seeking robots</span>
+            </span>
+            <span class="timeline-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="timeline-contents">
         <p class="caption">Light-seeking DIY helium blimps — robotic inflatables that flocked, sang, and lived among people. About 700 were built by people around the world. Beluga Pod at Brandts, Odense (2008) gathered 35 into one orchestrated swarm visitors walked into. Blubber Bots were the offspring of the ALAVs (Autonomous Light Air Vessels), first developed in 2006 and refined as ALAVs 2.0 in 2007, which were networked and communicating. The Blubber Bots sought light with no communication. Belugas inherit both instincts: connect and seek light.</p>
 <div class="lineage-gallery" id="lineage-gallery" aria-label="Earlier autonomous installations">
 <div class="gallery-row">
@@ -897,12 +954,23 @@ html:has(.phone-simulation-view[open]) {overflow:hidden}
           <a href="https://www.youtube.com/watch?v=XTPzJ-lzobo" target="_blank" rel="noopener">Watch ALAVs at the Taipei Digital Art Festival, 2008 ↗</a>
           <a href="https://web.archive.org/web/20250317120102/http://people.artcenter.edu/~berk/q_alavs.html" rel="noopener">ALAVs / ArtCenter page</a>
         </div>
+            <button class="timeline-close" type="button">Close 2007 ↑</button>
+          </div>
+        </details>
       </li>
 
       <li class="stop" id="belugas-sphere">
         <span class="node" aria-hidden="true"></span>
-        <p class="year">2026</p>
-        <h3>Belugas' Sphere</h3>
+        <details class="timeline-disclosure">
+          <summary>
+            <span class="timeline-year">2026</span>
+            <span class="timeline-heading">
+              <span class="timeline-title">Belugas’ Sphere</span>
+              <span class="timeline-description">The Taipei installation, photos and film</span>
+            </span>
+            <span class="timeline-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="timeline-contents">
         <p class="caption">At the Taipei Digital Art Festival, “Gray Autonomous Entity”. The pod returns to the room — helium inflatables floating around you — and looks nineteen years ahead toward Beluga Dyson.</p>
         <section class="installation-gallery" id="installation-gallery" aria-labelledby="installation-gallery-title">
 <h4 id="installation-gallery-title">Inside Belugas’ Sphere</h4>
@@ -986,11 +1054,11 @@ html:has(.phone-simulation-view[open]) {overflow:hidden}
       </a>
       <figcaption>The room in blue and red <span class="taipei-photo-credit">Taipei Digital Art Festival</span></figcaption>
     </figure>
-    <figure data-original-post="https://www.threads.com/@lightdiary.c/post/DfKsdF6E0Zd">
-      <a class="taipei-photo" href="#taipei-photos" target="_blank" rel="noopener" aria-label="Open full-size still from beneath the Belugas">
-        <img data-taipei-photo="beneathTheBelugas" width="720" height="1280" alt="A visitor’s view looking up beneath a Beluga with the central light behind it.">
+    <figure class="opening-night-photo">
+      <a class="taipei-photo" href="#taipei-photos" target="_blank" rel="noopener" aria-label="Open full-size opening-night photo">
+        <img data-taipei-photo="openingNight" width="1920" height="1440" alt="Visitors stand among floating Belugas beneath the glowing sphere on opening night.">
       </a>
-      <figcaption>From beneath the Belugas <span class="taipei-photo-credit">Opening-night still by Carina</span></figcaption>
+      <figcaption>Among the Belugas <span class="taipei-photo-credit">Taipei · Opening night</span></figcaption>
     </figure>
     <figure>
       <a class="taipei-photo" href="#taipei-photos" target="_blank" rel="noopener" aria-label="Open full-size festival title image">
@@ -1005,7 +1073,7 @@ html:has(.phone-simulation-view[open]) {overflow:hidden}
   const gallery = document.getElementById('taipei-photos');
   const load = () => {
     const bundle = document.createElement('script');
-    bundle.src = './taipei-gallery-photos.js';
+    bundle.src = './taipei-gallery-photos-v2.js';
     document.head.append(bundle);
   };
   if (!('IntersectionObserver' in window)) {
@@ -1047,12 +1115,23 @@ html:has(.phone-simulation-view[open]) {overflow:hidden}
 <div class="film-block"><h5>Sphere to Dyson · presentation film</h5><p class="intro">Created for the November 1, 2026 presentation, with Traditional Chinese subtitles.</p><div class="film-cover"><div class="film-stage"><video id="presentation-film" controls preload="metadata" playsinline aria-label="Sphere to Dyson presentation film"><source src="./belugas_sphere_to_dyson_v6_zhsub_1080.mp4" type="video/mp4">Your browser cannot play this film. Use the link below to open it.</video><img class="film-cover-image" src="./Images/installation-selection/opening-nov-02-sharpened.jpg" alt="" width="2358" height="1550"></div><button class="film-play" type="button" aria-label="Play Sphere to Dyson presentation film"><span aria-hidden="true">▶</span><span>Play presentation film</span></button></div><div class="links"><a href="./belugas_sphere_to_dyson_v6_zhsub_1080.mp4">Open film separately</a></div></div>
 </section>
 
+            <button class="timeline-close" type="button">Close 2026 ↑</button>
+          </div>
+        </details>
       </li>
 
       <li class="stop" id="dyson-2045">
         <span class="node" aria-hidden="true"></span>
-        <p class="year">2045</p>
-        <h3>Beluga <span class="dyson-symbol" aria-hidden="true">⊙</span> Dyson</h3>
+        <details class="timeline-disclosure">
+          <summary>
+            <span class="timeline-year">2045</span>
+            <span class="timeline-heading">
+              <span class="timeline-title">Beluga Dyson</span>
+              <span class="timeline-description">From the Moon to a swarm around the Sun</span>
+            </span>
+            <span class="timeline-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="timeline-contents">
         <section class="simulation-intro" id="moon-to-sun" aria-labelledby="moon-to-sun-title">
         <p class="year">Simulation 02 · The solar journey</p>
         <h4 id="moon-to-sun-title">Beluga Dyson · Moon to Sun</h4>
@@ -1103,6 +1182,9 @@ html:has(.phone-simulation-view[open]) {overflow:hidden}
         </div></details>
         </section>
         
+            <button class="timeline-close" type="button">Close 2045 ↑</button>
+          </div>
+        </details>
       </li>
 
     </ol>
@@ -1547,5 +1629,31 @@ document.querySelectorAll('.room-player').forEach(player => {
 </script>
 <script src="./communication-wave-pair.js?v=orbital-shell-4" data-default-drift="follow"></script>
 <script src="./presentation-film.js?v=bw-cover-replay-1"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5d0a64909c12fe3',t:'MTc5NTEwNjM1MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5d0a64909c12fe3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5d0a64909c12fe3',t:'MTc5NTEwNjM1MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5d0a64909c12fe3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>
+(() => {
+  for (const button of document.querySelectorAll('.timeline-close')) {
+    button.addEventListener('click', () => {
+      const detail = button.closest('.timeline-disclosure');
+      const summary = detail.querySelector('summary');
+      detail.open = false;
+      summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: 'start' });
+    });
+  }
+
+  function revealLinkedSection() {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    const detail = target?.closest('.stop')?.querySelector('.timeline-disclosure');
+    if (!detail) return;
+    detail.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  }
+
+  window.addEventListener('hashchange', revealLinkedSection);
+  revealLinkedSection();
+})();
+</script>
+</body>
 </html>
